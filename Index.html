@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechNova Pro | Discover The Future</title>
+<meta name="description" content="Discover the best AI tools, software and technology products with TechNova Pro.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+font-family:Arial,sans-serif;
+background:#080b16;color:#f4f6ff;
+line-height:1.6
+}
+a{text-decoration:none;color:inherit}
+nav{
+display:flex;justify-content:space-between;align-items:center;
+padding:20px 7%;background:#0b1020;
+position:sticky;top:0;z-index:10;
+border-bottom:1px solid #202a42
+}
+.logo{font-size:25px;font-weight:800;color:#72a7ff}
+.logo span{color:#a77bff}
+.navlinks{display:flex;gap:25px;font-size:14px;color:#c6cce0}
+.navlinks a:hover{color:#9b8aff}
+.hero{
+text-align:center;padding:100px 20px 85px;
+background:radial-gradient(ellipse at top,#253b78 0%,#11152b 42%,#080b16 78%)
+}
+.tag{
+display:inline-block;padding:8px 16px;border:1px solid #5264b5;
+border-radius:30px;color:#b9baff;font-size:13px;margin-bottom:25px
+}
+.hero h1{font-size:clamp(38px,7vw,70px);line-height:1.1;margin-bottom:22px}
+.gradient{
+background:linear-gradient(90deg,#65c8ff,#a78bfa,#e18aff);
+-webkit-background-clip:text;color:transparent
+}
+.hero p{color:#b7c0d7;max-width:620px;margin:0 auto 30px}
+.search{
+max-width:560px;margin:auto;display:flex;
+background:#151d32;border:1px solid #34436a;
+padding:7px;border-radius:12px
+}
+.search input{flex:1;min-width:0;background:none;border:0;outline:0;color:white;padding:12px;font-size:15px}
+.search button,.primary{
+border:0;border-radius:9px;background:linear-gradient(90deg,#547dff,#965bff);
+color:white;padding:12px 20px;font-weight:bold;cursor:pointer
+}
+.stats{display:flex;justify-content:center;gap:55px;margin-top:45px;flex-wrap:wrap}
+.stats strong{display:block;font-size:23px;color:#9caeff}
+.stats small{color:#aab3c9}
+section{padding:75px 7%}
+.section-head{text-align:center;margin-bottom:35px}
+.section-head h2{font-size:32px;margin-bottom:8px}
+.section-head p{color:#9da9c2}
+.filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.filter{
+background:#151d32;border:1px solid #303c5c;color:#c9d2e9;
+padding:9px 17px;border-radius:30px;cursor:pointer
+}
+.filter.active,.filter:hover{background:#536dca;color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{
+background:linear-gradient(145deg,#151d32,#101626);
+border:1px solid #283552;border-radius:17px;padding:24px;
+transition:.25s;position:relative;overflow:hidden
+}
+.card:hover{transform:translateY(-6px);border-color:#8293ff;box-shadow:0 12px 35px #4e66ff18}
+.card-icon{font-size:34px;margin-bottom:12px}
+.card h3{font-size:20px;margin-bottom:8px}
+.card p{color:#aab4ca;font-size:14px;min-height:48px;margin-bottom:18px}
+.card a{display:inline-block;color:#a9b9ff;font-weight:bold;font-size:14px}
+.card a:hover{color:#fff}
+.label{font-size:11px;color:#a99cff;margin-bottom:8px;display:block}
+.products{background:#0d1221}
+.about{
+text-align:center;background:linear-gradient(120deg,#141c38,#101326);
+border:1px solid #29375d;border-radius:20px;padding:45px 25px
+}
+.about p{color:#b5bfd4;max-width:680px;margin:15px auto 0}
+footer{text-align:center;padding:35px 20px;color:#8995ad;border-top:1px solid #202a42;font-size:13px}
+footer a{color:#a9b5ff}
+.hidden{display:none!important}
+@media(max-width:650px){
+nav{padding:16px 5%}.navlinks{gap:12px;font-size:12px}
+.logo{font-size:20px}.hero{padding:75px 17px}
+section{padding:55px 5%}.stats{gap:25px}
+.section-head h2{font-size:27px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+<a class="logo" href="#">TechNova<span>Pro</span></a>
+<div class="navlinks">
+<a href="#tools">AI Tools</a>
+<a href="#products">Products</a>
+<a href="#about">About</a>
+</div>
+</nav>
+
+<header class="hero">
+<div class="tag">✦ YOUR GATEWAY TO SMARTER TECHNOLOGY</div>
+<h1>Discover The <span class="gradient">Future</span><br>Of Technology</h1>
+<p>Explore powerful AI tools, smart software and the latest technology products — all in one place.</p>
+<div class="search">
+<input id="searchInput" type="search" placeholder="Search AI tools or products...">
+<button onclick="searchItems()">Search</button>
+</div>
+<div class="stats">
+<div><strong>AI Tools</strong><small>Smart digital solutions</small></div>
+<div><strong>Tech Products</strong><small>Explore useful gadgets</small></div>
+<div><strong>One Platform</strong><small>Discover more</small></div>
+</div>
+</header>
+
+<section id="tools">
+<div class="section-head">
+<h2>Explore AI Tools</h2>
+<p>Discover tools that help you create, learn and work smarter.</p>
+</div>
+<div class="filters">
+<button class="filter active" onclick="filterItems('all',this)">All Tools</button>
+<button class="filter" onclick="filterItems('writing',this)">Writing</button>
+<button class="filter" onclick="filterItems('design',this)">Design</button>
+<button class="filter" onclick="filterItems('assistant',this)">AI Assistants</button>
+</div>
+<div class="grid" id="toolGrid">
+<div class="card" data-category="design">
+<div class="card-icon">🎨</div><span class="label">DESIGN</span>
+<h3>Canva</h3><p>Create graphics, presentations and beautiful designs.</p>
+<a href="https://www.canva.com/" target="_blank" rel="noopener">Visit Website ↗</a>
+</div>
+<div class="card" data-category="writing">
+<div class="card-icon">✍️</div><span class="label">WRITING</span>
+<h3>Grammarly</h3><p>Improve writing clarity, grammar and communication.</p>
+<a href="https://www.grammarly.com/" target="_blank" rel="noopener">Visit Website ↗</a>
+</div>
+<div class="card" data-category="assistant">
+<div class="card-icon">🤖</div><span class="label">AI ASSISTANT</span>
+<h3>ChatGPT</h3><p>Explore ideas, learn new things and get help with tasks.</p>
+<a href="https://chatgpt.com/" target="_blank" rel="noopener">Visit Website ↗</a>
+</div>
+<div class="card" data-category="assistant">
+<div class="card-icon">✨</div><span class="label">AI ASSISTANT</span>
+<h3>Google Gemini</h3><p>Discover Google's AI assistant for everyday tasks.</p>
+<a href="https://gemini.google.com/" target="_blank" rel="noopener">Visit Website ↗</a>
+</div>
+<div class="card" data-category="assistant">
+<div class="card-icon">💡</div><span class="label">AI ASSISTANT</span>
+<h3>Microsoft Copilot</h3><p>Explore an AI assistant for research and productivity.</p>
+<a href="https://copilot.microsoft.com/" target="_blank" rel="noopener">Visit Website ↗</a>
+</div>
+<div class="card" data-category="design">
+<div class="card-icon">🌐</div><span class="label">WEBSITE BUILDER</span>
+<h3>Wix</h3><p>Build and manage your own website online.</p>
+<a href="https://www.wix.com/" target="_blank" rel="noopener">Visit Website ↗</a>
+</div>
+</div>
+</section>
+
+<section class="products" id="products">
+<div class="section-head">
+<h2>Explore Tech Products</h2>
+<p>Technology picks for everyday life and productivity.</p>
+</div>
+<div class="grid" id="productGrid">
+<div class="card" data-category="product">
+<div class="card-icon">💻</div><span class="label">COMPUTING</span>
+<h3>Laptops</h3><p>Explore laptops for study, work and creativity.</p>
+<a href="https://www.amazon.com/" target="_blank" rel="noopener">Explore Products ↗</a>
+</div>
+<div class="card" data-category="product">
+<div class="card-icon">🎧</div><span class="label">ACCESSORIES</span>
+<h3>Headphones</h3><p>Discover audio accessories and headphones.</p>
+<a href="https://www.amazon.com/" target="_blank" rel="noopener">Explore Products ↗</a>
+</div>
+<div class="card" data-category="product">
+<div class="card-icon">⌚</div><span class="label">SMART TECH</span>
+<h3>Smart Watches</h3><p>Explore wearable technology and smart watches.</p>
+<a href="https://www.amazon.com/" target="_blank" rel="noopener">Explore Products ↗</a>
+</div>
+<div class="card" data-category="product">
+<div class="card-icon">📱</div><span class="label">MOBILE</span>
+<h3>Smartphones</h3><p>Discover smartphones and mobile accessories.</p>
+<a href="https://www.amazon.com/" target="_blank" rel="noopener">Explore Products ↗</a>
+</div>
+</div>
+</section>
+
+<section id="about">
+<div class="about">
+<h2>About TechNova Pro</h2>
+<p>TechNova Pro helps curious minds discover useful AI tools, digital platforms and technology products. Our goal is to make technology easier to explore.</p>
+</div>
+</section>
+
+<footer>
+<p>© 2027 TechNova Pro. All rights reserved.</p>
+<p>Discover smarter. Explore further.</p>
+<p><a href="mailto:hello@technovapro.example">Contact Us</a></p>
+<p style="margin-top:12px">Some links may become affiliate links. We will clearly disclose any affiliate relationships.</p>
+</footer>
+
+<script>
+function searchItems(){
+ const q=document.getElementById('searchInput').value.toLowerCase().trim();
+ document.querySelectorAll('.card').forEach(card=>{
+ card.classList.toggle('hidden',!card.innerText.toLowerCase().includes(q));
+ });
+}
+document.getElementById('searchInput').addEventListener('input',searchItems);
+
+function filterItems(category,button){
+ document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+ document.querySelectorAll('#toolGrid .card').forEach(card=>{
+ card.classList.toggle('hidden',category!=='all' && card.dataset.category!==category);
+ });
+ document.getElementById('searchInput').value='';
+ document.querySelectorAll('#productGrid .card').forEach(c=>c.classList.remove('hidden'));
+}
+</script>
+</body>
+</html>
+
+
+
